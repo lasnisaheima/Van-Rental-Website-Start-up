@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ratings & Reviews - Vega Van Rentals</title>
+
+ 
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ratings.css" />
+</head>
+<body>
+  <header> 
+    <h1>Ratings & Reviews</h1>
+  </header>
+
+   <!-- Firebase SDK -->
+  <script type="module">
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD_vmGyhJa2lN8tcRltixqe0w75JbNObkg",
+  authDomain: "vegavanrentals-2025.firebaseapp.com",
+  projectId: "vegavanrentals-2025",
+  storageBucket: "vegavanrentals-2025.firebasestorage.app",
+  messagingSenderId: "677963254557",
+  appId: "1:677963254557:web:1ba5e7ced0e22bc50d2ff4"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const ratingsCol = collection(db, "ratings");
+
+// DOM Elements
+const ratingList = document.getElementById("ratingList");
+const stars = document.querySelectorAll(".star-rating span");
+const commentInput = document.getElementById("commentInput");
+const submitBtn = document.getElementById("submitRating");
+const ratingForm = document.getElementById("ratingForm");
+const loginPrompt = document.createElement("p");
+loginPrompt.textContent = "Please log in to leave a rating.";
+loginPrompt.style.color = "#ff5555";
+loginPrompt.style.fontWeight = "bold";
+
+let selectedStars = 0;
+let currentUser = null;
+
+// Star rating interaction
+stars.forEach(star => {
+  star.addEventListener("mouseover", () => highlightStars(star.dataset.value));
+  star.addEventListener("mouseout", () => highlightStars(selectedStars));
+  star.addEventListener("click", () => {
+    selectedStars = parseInt(star.dataset.value);
+    highlightStars(selectedStars);
+  });
+});
+function highlightStars(count) {
+  stars.forEach(star => {
+    star.innerHTML = star.dataset.value <= count ? "★" : "☆";
+  });
+}
+
+// Authentication state observer
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  if (user) {
+    // Show rating form and remove login prompt if present
+    if (ratingForm.parentNode.contains(loginPrompt)) {
+      ratingForm.parentNode.removeChild(loginPrompt);
+    }
+    ratingForm.style.display = "block";
+    loadRatings();
+    updateUserMenu(user);
+  } else {
+    // Hide rating form and show login prompt
+    ratingForm.style.display = "none";
+    if (!ratingForm.parentNode.contains(loginPrompt)) {
+      ratingForm.parentNode.insertBefore(loginPrompt, ratingForm);
+    }
+    loadRatings();
+    updateUserMenu(null);
+  }
+});
+
+// Update user menu UI
+function updateUserMenu(user) {
+  const userIcon = document.getElementById("user-icon");
+  const userMenu = document.querySelector(".user-menu");
+  if (user) {
+    userIcon.textContent = user.displayName || "👤";
+    userMenu.innerHTML = `
+      <p>Hello, ${user.displayName || "User"}!</p>
+      <button id="logout-btn">Logout</button>
+    `;
+    document.getElementById("logout-btn").onclick = () => signOut(auth);
+  } else {
+    userIcon.textContent = "👤";
+    userMenu.innerHTML = `
+      <button id="login-btn">Login with Google</button>
+    `;
+    document.getElementById("login-btn").onclick = () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider).catch(e => alert("Login failed: " + e.message));
+    };
+  }
+}
+
+// Load ratings from Firestore
+async function loadRatings() {
+  ratingList.innerHTML = '';
+  const q = query(ratingsCol, orderBy("timestamp", "desc"));
+  const snapshot = await getDocs(q);
+
+  if (snapshot.empty) {
+    ratingList.innerHTML = "<p>No ratings yet. Be the first!</p>";
+    return;
+  }
+
+  snapshot.forEach(docSnap => {
+    const data = docSnap.data();
+    const div = document.createElement("div");
+    div.className = "ratingEntry";
+
+    // Show stars, comment, and userName
+    div.innerHTML = `
+      <p><strong>${data.userName || "Anonymous"}</strong>: ${"★".repeat(data.stars)}${"☆".repeat(5 - data.stars)}<br>${data.comment}</p>
+    `;
+
+    // Show edit/delete only if current user is owner
+    if (currentUser && currentUser.uid === data.userId) {
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.className = "editBtn";
+      editBtn.onclick = async () => {
+        const newStars = prompt("Enter new stars (1-5):", data.stars);
+        const newComment = prompt("Enter new comment:", data.comment);
+        if (newStars && newComment !== null) {
+          await updateDoc(doc(db, "ratings", docSnap.id), {
+            stars: parseInt(newStars),
+            comment: newComment
+          });
+          alert("Rating updated!");
+          loadRatings();
+        }
+      };
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.className = "deleteBtn";
+      deleteBtn.onclick = async () => {
+        if (confirm("Delete this rating?")) {
+          await deleteDoc(doc(db, "ratings", docSnap.id));
+          alert("Rating deleted!");
+          loadRatings();
+        }
+      };
+
+      div.appendChild(editBtn);
+      div.appendChild(deleteBtn);
+    }
+
+    ratingList.appendChild(div);
+  });
+}
+
+// Submit rating
+submitBtn.onclick = async () => {
+  if (!currentUser) {
+    alert("Please log in to submit a rating.");
+    return;
+  }
+
+  const comment = commentInput.value.trim();
+  if(selectedStars === 0 || comment === ""){
+    alert("Please select stars and enter a comment!");
+    return;
+  }
+
+  await addDoc(ratingsCol, {
+    userId: currentUser.uid,
+    userName: currentUser.displayName || "Anonymous",
+    stars: selectedStars,
+    comment: comment,
+    timestamp: new Date()
+  });
+
+  alert("⭐ Thank you for your rating!");
+  commentInput.value = "";
+  selectedStars = 0;
+  highlightStars(0);
+  loadRatings();
+};
+
+</script> 
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="menu-icon" id="menu-icon">&#9776;</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html">Book Now</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="ratings.html">Ratings</a></li>
+    <!-- User icon -->
+   <li class="user-icon-li">
+    <a href="#" id="user-icon">👤</a>
+    <div class="user-menu">
+     <p>Hello, User!</p>
+     <button id="logout-btn">Logout</button>
+    </div>
+   </li>
+  </ul>
+</nav>
+
+
+  <br><br>
+  <section>
+    <h2>Customer Ratings</h2>
+    <div id="ratingList"><p>No ratings yet. Be the first!</p></div>
+
+    <div id="ratingForm">
+      <div class="star-rating">
+        <span data-value="1">&#9734;</span>
+        <span data-value="2">&#9734;</span>
+        <span data-value="3">&#9734;</span>
+        <span data-value="4">&#9734;</span>
+        <span data-value="5">&#9734;</span>
+      </div>
+      <textarea id="commentInput" placeholder="Leave your comment..."></textarea>
+      <button id="submitRating">Submit Rating ⭐</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© Vega Van Rentals • Crafted with care for your next adventure</p>
+  </footer>
+
+  <script src="navbar.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Van</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="booking.css" />
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    (function () {
+      emailjs.init("C-mXZkqXV0YXS_vLr"); // Your Public Key
+    })();
+
+    function sendBooking(event) {
+      event.preventDefault();
+
+      emailjs.sendForm("service_8j4tyq1", "template_fd2smys", "#bookingForm")
+        .then(function (response) {
+          window.location.href = "thankyou.html"; // Redirect on success
+        }, function (error) {
+          alert("❌ Failed to send booking. Please try again.");
+          console.error("EmailJS Error:", error);
+        });
+    }
+  </script>
+
+</head>
+
+<body>
+  <header>
+    <h1>Book Your Van</h1>
+    <p>Fill in your details and we’ll get back to you shortly.</p>
+  </header>
+
+  <!-- Navigation -->
+<nav class="navbar">
+  <div class="menu-icon" id="menu-icon">&#9776;</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html">Book Now</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="ratings.html">Ratings</a></li>
+    <!-- User icon -->
+   <li class="user-icon-li">
+    <a href="#" id="user-icon">👤</a>
+    <div class="user-menu">
+     <p>Hello, User!</p>
+     <button id="logout-btn">Logout</button>
+    </div>
+   </li>
+  </ul>
+</nav>
+
+  <main>
+    <div class="booking-container">
+      <form id="bookingForm" onsubmit="sendBooking(event)">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="from_name" required />
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="from_email" required />
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required />
+
+        <label for="pickup">Pickup Location:</label>
+        <input type="text" id="pickup" name="pickup_location" required />
+
+        <label for="dropoff">Drop-off Location:</label>
+        <input type="text" id="dropoff" name="dropoff_location" required />
+
+        <label for="pickup_date">Pickup Date:</label>
+        <input type="date" id="pickup_date" name="pickup_date" required>
+
+        <label for="dropoff_date">Dropoff Date:</label>
+        <input type="date" id="dropoff_date" name="dropoff_date" required>
+
+
+        <label for="van">Select a Van:</label>
+        <select id="van" name="van_type" required>
+          <option value="" disabled selected> Choose a Van </option>
+          <option value="Standard Van"> Toyota Highace Van </option>
+        </select>
+
+        <label for="notes">Additional Notes:</label>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+
+        <button type="submit">Submit Booking</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© Vega Travels • Crafted with care for your next adventure</p>
+  </footer>
+<script src="navbar.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+
+</html>

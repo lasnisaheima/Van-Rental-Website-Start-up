@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Van Rental</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Vega Travels</h1>
+      <p>Your journey begins with us – wherever the road takes you.</p>
+    </div>
+  </header>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="menu-icon" id="menu-icon">&#9776;</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html">Book Now</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="ratings.html">Ratings</a></li>
+    <!-- User icon -->
+   <li class="user-icon-li">
+    <a href="#" id="user-icon">👤</a>
+    <div class="user-menu">
+     <p>Hello, User!</p>
+     <button id="logout-btn">Logout</button>
+    </div>
+   </li>
+  </ul>
+</nav>
+
+
+  <main>
+    <section class="hero">
+      <h2>Drive into Adventure</h2>
+      <p class="tagline">
+        Whether it's a weekend getaway or a family outing — we've got the perfect van for you.
+      </p>
+      <button class="cta-button" onclick="location.href='booking.html'">
+        Book Your Van Now
+      </button>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>🛻 Clean & Reliable Rides</h3>
+        <p>Well-maintained fleet with modern features and great mileage.</p>
+      </div>
+      <div class="feature">
+        <h3>📍 Easy Pickup Locations</h3>
+        <p>Multiple pickup spots across the country. Convenience is key.</p>
+      </div>
+      <div class="feature">
+        <h3>💸 Transparent Pricing</h3>
+        <p>No hidden fees. What you see is what you pay.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Vega Travels • Crafted with care for your next adventure</p>
+  </footer>
+  <script src="navbar.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

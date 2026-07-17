@@ -1,0 +1,58 @@
+/* about.css */
+
+.about-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-container h2 {
+  color: #005a9e;
+  margin-top: 2rem;
+}
+
+.about-container p,
+.about-container ul {
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.about-container ul {
+  padding-left: 1.5rem;
+}
+
+.cta-section {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* For smaller screens */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem; /* Smaller text on phones */
+  }
+
+  nav a {
+    display: block;
+    font-size: 0.9rem; /* smaller text */
+    margin: 8px 0;
+  }
+
+  section {
+    padding: 10px;
+    width: 95%;
+  }
+
+  .feature, .booking-container {
+    width: 100%;
+    margin: 10px auto;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+}
+

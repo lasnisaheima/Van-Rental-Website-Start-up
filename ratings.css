@@ -1,0 +1,161 @@
+/* General page setup */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #ffffff; /* White background */
+  color: #005fa3; /* Deep blue for text */
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Navigation */
+nav {
+  background-color: #E5F1FB;
+  padding: 15px 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #0078D7;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: #00B7FF;
+  text-shadow: 0 0 8px #00B7FF;
+}
+
+header {
+  background: linear-gradient(270deg, #0078D7, #00B7FF, #005fa3);
+  background-size: 600% 600%;
+  animation: gradientShift 12s ease infinite;
+  color: rgb(255, 255, 255);
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* Section */
+section {
+  padding: 20px;
+  max-width: 700px;
+  margin: 40px auto;
+  background: #f7fbff; /* Soft white-blue card */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  margin-bottom: 100px; /* pushes footer down a bit */
+}
+
+/* Stars */
+.star-rating span {
+  font-size: 2rem;
+  cursor: pointer;
+  margin: 0 3px;
+  transition: transform 0.2s;
+  color: #0078D7;
+}
+
+.star-rating span:hover {
+  transform: scale(1.3);
+}
+
+/* Comment box */
+#commentInput {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #b0d4f1;
+  color: #005fa3;
+}
+
+/* Submit button */
+#submitRating {
+  margin-top: 10px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 50px;
+  background: #ffdd00;
+  color: #333;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+#submitRating:hover {
+  transform: scale(1.1);
+  background: #ffaa00;
+}
+
+/* Rating entries */
+.ratingEntry {
+  background: #E5F1FB;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left;
+  color: #005fa3;
+}
+
+/* Edit/Delete buttons */
+.editBtn, .deleteBtn {
+  padding: 5px 10px;
+  margin-right: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+.editBtn { background: #00bfff; color: white; }
+.deleteBtn { background: #ff5555; color: white; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #0078D7;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: auto; /* pushes it to the bottom */
+}
+
+/* For smaller screens */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem; /* Smaller text on phones */
+  }
+
+  nav a {
+    display: block;
+    font-size: 0.9rem; /* smaller text */
+    margin: 8px 0;
+  }
+
+  section {
+    padding: 10px;
+    width: 95%;
+  }
+
+  .feature, .booking-container {
+    width: 100%;
+    margin: 10px auto;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs - Vega Van Rentals</title>
+  <link rel="stylesheet" href="styles.css" />  
+  <link rel="stylesheet" href="faq.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know before hitting the road 🚐</p>
+  </header>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="menu-icon" id="menu-icon">&#9776;</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="booking.html">Book Now</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="ratings.html">Ratings</a></li>
+    <!-- User icon -->
+   <li class="user-icon-li">
+    <a href="#" id="user-icon">👤</a>
+    <div class="user-menu">
+     <p>Hello, User!</p>
+     <button id="logout-btn">Logout</button>
+    </div>
+   </li>
+  </ul>
+</nav>
+
+
+  <main class="faq-container">
+    <section>
+      <h2>Booking & Payment</h2>
+      <div class="faq">
+        <button class="question">How do I book a van?</button>
+        <div class="answer">You can book easily online through our “Book Now” page. Just select your dates, pickup location, and van type!</div>
+
+        <button class="question">Do I need to make a payment in advance?</button>
+        <div class="answer">A small deposit may be required to confirm your booking. The remaining balance can be paid at pickup.</div>
+
+        <button class="question">Can I modify or cancel my booking?</button>
+        <div class="answer">Yes! You can modify or cancel your booking up to 24 hours before pickup. Contact our team for assistance.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rental Requirements</h2>
+      <div class="faq">
+        <button class="question">What documents do I need to rent a van?</button>
+        <div class="answer">You’ll need a valid driver’s license, NIC or passport, and a refundable security deposit.</div>
+
+        <button class="question">Is there a minimum age to rent a van?</button>
+        <div class="answer">Yes, drivers must be at least 21 years old with a valid license.</div>
+
+        <button class="question">Do I need a special license to drive a van?</button>
+        <div class="answer">Not for standard passenger vans — a regular license is enough.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pick-up & Drop-off</h2>
+      <div class="faq">
+        <button class="question">Where can I pick up or drop off the van?</button>
+        <div class="answer">We have multiple pickup points across Sri Lanka. You can choose the most convenient one during booking.</div>
+
+        <button class="question">Can the van be delivered to my location?</button>
+        <div class="answer">Yes, for an additional fee we can deliver and collect the van at your preferred location.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>During Your Trip</h2>
+      <div class="faq">
+        <button class="question">What happens if the van breaks down?</button>
+        <div class="answer">We provide 24/7 roadside assistance — just call the emergency number in your booking email.</div>
+
+        <button class="question">Is there a mileage limit?</button>
+        <div class="answer">Most rentals come with unlimited mileage, but some vans may have specific limits.</div>
+
+        <button class="question">Are pets allowed in the vans?</button>
+        <div class="answer">Yes, but please keep the van clean and inform us in advance.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Other Questions</h2>
+      <div class="faq">
+        <button class="question">Do you offer long-term rentals?</button>
+        <div class="answer">Yes! Contact us for special rates on weekly or monthly rentals.</div>
+
+        <button class="question">Do your vans have air-conditioning and modern features?</button>
+        <div class="answer">Absolutely. All our vans are clean, modern, and fully air-conditioned for your comfort.</div>
+
+        <button class="question">What if I return the van late?</button>
+        <div class="answer">Late returns may incur additional hourly charges — it’s best to inform us beforehand.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Vega Van Rentals • Crafted with care for your next adventure</p>
+  </footer>
+
+  <script>
+    // Accordion functionality
+    const questions = document.querySelectorAll(".question");
+    questions.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("active");
+        const answer = btn.nextElementSibling;
+        if (btn.classList.contains("active")) {
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        } else {
+          answer.style.maxHeight = 0;
+        }
+      });
+    });
+  </script>
+  <script src="navbar.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
